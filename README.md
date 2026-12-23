@@ -10,5 +10,5 @@ Serve the root folder as a static website. No dependencies, environment
 variables, account integrations or build command are required. Fraunces and
 Manrope are included under their accompanying SIL Open Font Licenses.
 
-Development: serve this directory locally (for example, `python3 -m http.server 8000`). Static gallery controls do not autoplay. No services, admissions or rooms can be booked.
+Development: serve this directory locally (for example, `python3 -m http.server 8000`). The landing-page gallery plays only while visible, stops on focus and manual selection, and respects reduced-motion preferences. Swipe, arrow buttons and Pause/Play work without a third-party widget. No services, admissions or rooms can be booked.
 New editorial photography: four generated concept photographs, served locally as WebP. Images represent a fictional property. See `local-guide.html` for the added guest guide.
