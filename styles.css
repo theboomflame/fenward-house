@@ -236,3 +236,47 @@ html{scroll-padding-top:6.5rem}
 @keyframes arrive-in-light{from{transform:scale(1.09) translate(-.9%,.4%)}to{transform:scale(1) translate(0,0)}}
 @keyframes arrival-type{from{transform:translateY(10px);opacity:.82}to{transform:translateY(0);opacity:1}}
 @media(max-width:740px){.interior-lead:is(.fen-house,.fen-local-guide) .scene-layout,.scene-layout{grid-template-columns:1fr;row-gap:1.8rem}.scene-copy h1{font-size:clamp(3.4rem,11vw,5.7rem)}.scene-aperture{aspect-ratio:1.49}.interior-lead{padding-block:2.5rem 2rem}}
+
+/* Fenward: each shot has its own camera move and natural light grade. */
+.house-gallery [data-slide]:nth-of-type(1){--grade:#154038;--light:#ffdcab;--light-opacity:.13;--light-position:79% 26%;--opening-position:51% 54%}
+.house-gallery [data-slide]:nth-of-type(2){--grade:#3e2d20;--light:#ffe7c3;--light-opacity:.22;--light-position:73% 14%;--opening-position:63% 45%}
+.house-gallery [data-slide]:nth-of-type(3){--grade:#664839;--light:#f9c292;--light-opacity:.20;--light-position:86% 39%;--opening-position:59% 62%}
+.house-gallery .motion-stage [data-slide] img{object-position:var(--opening-position)}
+.house-gallery .motion-stage [data-slide]::after{
+  background:linear-gradient(90deg,#0d2220d1 4%,#0d222072 40%,transparent 86%),linear-gradient(0deg,#101e17e0,transparent 39%),linear-gradient(145deg,color-mix(in srgb,var(--grade) 35%,transparent),transparent 79%);
+}
+.house-gallery [data-slide]::before{
+ content:"";position:absolute;inset:-10%;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at var(--light-position),var(--light) 0%, transparent 47%);opacity:var(--light-opacity);
+}
+.house-gallery [data-frame="current"]{animation:fenward-film-dissolve 1880ms cubic-bezier(.36,.06,.34,1) both}
+.house-gallery [data-frame="current"] .film-caption{animation:fenward-caption-in 1s .55s cubic-bezier(.21,.58,.3,1) both}
+.house-gallery [data-frame]:nth-of-type(1) img{animation-name:river-opening-wide;animation-duration:13s;transform-origin:61% 46%}
+.house-gallery [data-frame]:nth-of-type(2) img{animation-name:river-window-focus;animation-duration:12s;transform-origin:66% 38%}
+.house-gallery [data-frame]:nth-of-type(3) img{animation-name:courtyard-parallel;animation-duration:13.4s;transform-origin:68% 65%}
+.house-gallery :is([data-frame=first],[data-frame=current])::before{animation:fenward-window-light 13s ease-out both}
+.house-gallery[data-playing=false] [data-slide]::before,.house-gallery [data-frame=out]::before{animation-play-state:paused}
+.house-gallery .cue-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:#b9c5b74c;z-index:5}
+.house-gallery .cue-track span{height:100%;display:block;background:#dec490;transform:scaleX(0);transform-origin:0 center}
+@keyframes river-opening-wide{
+  0%{transform:translateX(.3%) scale(1.025);filter:brightness(.96) saturate(.93)}
+  48%{filter:brightness(1.025) saturate(.99)}
+  100%{transform:translate(-2%,.35%) scale(1.115);filter:brightness(1.01) saturate(.98)}
+}
+@keyframes river-window-focus{
+  0%{transform:translate(.85%,.6%) scale(1.12);filter:blur(.7px) brightness(.95)}
+  23%{filter:blur(0) brightness(1)}
+  100%{transform:translate(-.95%,-.35%) scale(1.048);filter:blur(0) brightness(1.025)}
+}
+@keyframes courtyard-parallel{
+  0%{transform:translate(-1.4%,0) scale(1.085);filter:brightness(.97) saturate(.92)}
+  100%{transform:translate(1.15%,-.65%) scale(1.145);filter:brightness(1.035) saturate(1.02)}
+}
+@keyframes fenward-film-dissolve{0%{opacity:0}60%{opacity:.69}100%{opacity:1}}
+@keyframes fenward-caption-in{from{transform:translateY(8px);opacity:.42}to{transform:translateY(0);opacity:1}}
+@keyframes fenward-window-light{from{transform:translateX(1%);opacity:calc(var(--light-opacity) * .58)}to{transform:translateX(-3%);opacity:var(--light-opacity)}}
+@media(max-width:620px){.house-gallery .motion-stage [data-slide]::after{background:linear-gradient(90deg,#0d2220bc 2%,#0d22205e 62%,transparent 85%),linear-gradient(0deg,#111e19da,transparent 41%)}}
+@media(prefers-reduced-motion:reduce){
+ .house-gallery [data-slide]::before,.house-gallery [data-slide] img,.house-gallery [data-slide] figcaption{animation:none!important;filter:none!important;transform:none!important}
+ .house-gallery .cue-track{display:none}
+}
