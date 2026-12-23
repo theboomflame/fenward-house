@@ -205,3 +205,34 @@ html{scroll-padding-top:6.5rem}
 
 .house-gallery .motion-stage::after{display:none}.house-gallery .motion-stage figure::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d2220cf 4%,#0d22207d 38%,transparent 89%),linear-gradient(0deg,#0d2220bd,transparent 31%)}
 @media(max-width:620px){.house-gallery .motion-stage figure::after{background:linear-gradient(90deg,#0d2220bb 0%,#0d222066 65%,transparent),linear-gradient(0deg,#0d2220ca,transparent 38%)}}
+
+/* Interior chapters: softly moving photographs, still copy. */
+.interior-lead{background:#e8eade;color:var(--ink);padding-block:clamp(3.15rem,7vw,7rem)}
+.scene-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);align-items:center;column-gap:clamp(2rem,7vw,8rem)}
+.fen-house .scene-layout,.fen-local-guide .scene-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.fen-rooms{background:#e8eade}
+.fen-arrival{background:#ede5d4}
+.fen-house{background:#26392f;color:#fff7e8}
+.fen-local-guide{background:#e1e9e0}
+.scene-copy h1{font-size:clamp(3.45rem,7vw,7.25rem);max-width:11ch;text-wrap:balance}
+.scene-copy p{font-size:clamp(1rem,1.57vw,1.19rem);max-width:37ch;margin-top:1.25rem}
+.scene-copy .cta{margin-top:1.4rem}
+.scene-cover{min-width:0;margin:0}
+.scene-aperture{overflow:hidden;background:#aeb8a4;aspect-ratio:1.27}
+.scene-cover img{height:100%;object-fit:cover;object-position:52% 49%}
+.scene-cover figcaption{margin-top:.7rem;font-size:.88rem;letter-spacing:.01em}
+.fen-local-guide .scene-cover img{object-position:59% 56%}
+.interior-page .room{overflow:hidden}
+.interior-page :is([data-scene=chapter],[data-scene=detail]) h2{scroll-margin-top:1rem}
+.interior-page:not(.form-page) .field-grid article{border-color:#587064}
+@media(prefers-reduced-motion:no-preference){
+ .interior-page [data-scene-entered=true] .scene-cover img{animation:arrive-in-light 2.3s cubic-bezier(.19,.6,.25,.98) both}
+ .interior-page [data-scene-entered=true] .scene-copy,.interior-page.form-page [data-scene-entered=true] h1{animation:arrival-type 620ms cubic-bezier(.21,.61,.26,.99) both}
+ .interior-page [data-scene=room][data-scene-entered=true] img,.interior-page [data-scene=chapter][data-scene-entered=true] figure img{animation:arrive-in-light 1.4s cubic-bezier(.25,.55,.25,.99) both}
+ .interior-page [data-scene=detail][data-scene-entered=true] article{animation:arrival-type .68s cubic-bezier(.23,.67,.3,1) both}
+ .interior-page [data-scene=detail][data-scene-entered=true] article:nth-child(2){animation-delay:70ms}
+ .interior-page [data-scene=detail][data-scene-entered=true] article:nth-child(3){animation-delay:140ms}
+}
+@keyframes arrive-in-light{from{transform:scale(1.09) translate(-.9%,.4%)}to{transform:scale(1) translate(0,0)}}
+@keyframes arrival-type{from{transform:translateY(10px);opacity:.82}to{transform:translateY(0);opacity:1}}
+@media(max-width:740px){.interior-lead:is(.fen-house,.fen-local-guide) .scene-layout,.scene-layout{grid-template-columns:1fr;row-gap:1.8rem}.scene-copy h1{font-size:clamp(3.4rem,11vw,5.7rem)}.scene-aperture{aspect-ratio:1.49}.interior-lead{padding-block:2.5rem 2rem}}
